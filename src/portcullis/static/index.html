@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Portcullis</title>
+<style>
+:root{--bg:#f4f5f3;--panel:#fff;--ink:#1c2321;--dim:#5d6964;--line:#d9ddd9;--ok:#1d6b4a;--wait:#8a5a00;--stop:#a8261c}
+@media(prefers-color-scheme:dark){:root{--bg:#131716;--panel:#1b201f;--ink:#e6ebe8;--dim:#98a49f;--line:#2e3634;--ok:#6cc79d;--wait:#e0ad4a;--stop:#f0857a}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,sans-serif}
+main{max-width:1040px;margin:auto;padding:24px 16px}header{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+h1{font-size:22px;margin:0}h2{font-size:16px;margin:28px 0 8px}
+input,button{font:inherit;color:inherit;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:7px 11px}
+button{cursor:pointer}button:focus-visible,input:focus-visible{outline:2px solid var(--ok);outline-offset:2px}
+#stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin-top:20px}
+#stats div{background:var(--panel);padding:12px 14px}#stats b{display:block;font-size:24px;font-variant-numeric:tabular-nums}
+#stats span,.dim{color:var(--dim);font-size:13px}
+.item{background:var(--panel);border:1px solid var(--line);padding:12px 14px;margin-bottom:8px;overflow-wrap:anywhere}
+.item button{margin:8px 8px 0 0}.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;background:var(--panel);border:1px solid var(--line)}
+th,td{text-align:left;padding:8px 12px;border-top:1px solid var(--line);vertical-align:top}th{border:0;font-size:13px;color:var(--dim)}
+td:last-child{overflow-wrap:anywhere;min-width:220px}.allow,.approved{color:var(--ok)}.approve,.redact{color:var(--wait)}.block,.rejected{color:var(--stop)}
+</style></head><body><main>
+<header><h1>Portcullis</h1><form id="f"><label>Analyst key <input id="key" type="password" autocomplete="off"></label> <button>Connect</button></form></header>
+<p id="msg" class="dim" role="status">Enter an analyst or admin key to see live activity.</p>
+<section id="stats"></section>
+<h2>Waiting for approval</h2><section id="approvals"></section>
+<h2>Recent activity</h2><div class="scroll"><table><thead><tr><th>Time</th><th>Event</th><th>Tool</th><th>Outcome</th><th>Why</th></tr></thead><tbody id="events"></tbody></table></div>
+</main><script>
+// Event text can come from attackers, so everything is written with textContent.
+const $=id=>document.getElementById(id);let key="",timer;
+const el=(tag,text,cls)=>{const e=document.createElement(tag);if(text!=null)e.textContent=text;if(cls)e.className=cls;return e};
+async function api(path,opts={}){const r=await fetch(path,{...opts,headers:{"X-API-Key":key,"Content-Type":"application/json"}});
+  if(!r.ok)throw new Error((await r.json().catch(()=>({}))).detail||"Request failed ("+r.status+")");return r.json()}
+const LABELS={call_allow:"calls allowed",call_approve:"calls held",call_block:"calls blocked",result_flagged:"injections removed",sessions:"sessions",latency_ms_p95:"ms check time, p95"};
+async function refresh(){try{
+  const [s,a,ev]=await Promise.all([api("/v1/stats"),api("/v1/approvals"),api("/v1/events?limit=60")]);
+  $("stats").replaceChildren(...Object.entries(LABELS).map(([k,l])=>{const d=el("div");d.append(el("b",s[k]),el("span",l));return d}));
+  $("approvals").replaceChildren(...(a.length?a.map(x=>{const d=el("div",null,"item");
+    d.append(el("strong",x.tool),el("div",JSON.stringify(x.args)),el("div",x.reasons.join("; "),"dim"));
+    for(const [t,v] of [["Approve",true],["Reject",false]]){const b=el("button",t);b.onclick=async()=>{b.disabled=true;
+      try{await api("/v1/approvals/"+x.id,{method:"POST",body:JSON.stringify({approve:v})})}catch(e){$("msg").textContent=e.message}refresh()};d.append(b)}
+    return d}):[el("p","Nothing is waiting.","dim")]));
+  $("events").replaceChildren(...ev.map(e=>{const r=el("tr");r.append(el("td",new Date(e.ts*1000).toLocaleTimeString()),el("td",e.kind),el("td",e.tool||""),
+    el("td",e.action||"",e.action),el("td",(e.reasons||[]).join("; ")||e.excerpt||e.task||""));return r}));
+  $("msg").textContent="Live. Updates every 3 seconds."}catch(e){$("msg").textContent=e.message;clearInterval(timer)}}
+$("f").onsubmit=e=>{e.preventDefault();key=$("key").value;clearInterval(timer);timer=setInterval(refresh,3000);refresh()};
+</script></body></html>

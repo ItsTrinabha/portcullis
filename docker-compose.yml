@@ -1,0 +1,9 @@
+services:
+  portcullis:
+    build: .
+    ports: ["127.0.0.1:8080:8080"]
+    environment:
+      PORTCULLIS_KEYS: ${PORTCULLIS_KEYS:?set PORTCULLIS_KEYS first}
+    volumes: ["audit:/data"]
+volumes:
+  audit:

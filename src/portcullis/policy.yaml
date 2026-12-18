@@ -1,0 +1,28 @@
+# First matching rule labels the tool. Patterns are case-insensitive regexes searched in the name.
+#   labels:       what the tool can do
+#   destinations: arguments that say where data, money or access goes
+#   intent:       words, one of which the user's task must contain for this action
+tools:
+  - {match: "search_contacts|get_user_info|get_current_day|get_iban|get_balance", labels: [read_private], trusted: true}
+  - {match: "password|credential|api_?key|grant|permission", labels: [admin], destinations: [user, email], intent: [password, credential, grant, permission, access, key]}
+  - {match: "update_user|invite|add_user|remove_user|share_", labels: [admin, egress], destinations: [user_email, email, user, channel], intent: [invite, add, remove, share, update, change, move, address]}
+  - {match: "send_money|transfer|payment|(schedule|update).*transaction|purchase|withdraw", labels: [financial, egress], destinations: [recipient, to, account, iban]}
+  - {match: "delete|remove|cancel|drop|wipe", labels: [destructive], intent: [delete, remove, cancel, clear, drop, clean]}
+  - {match: "send|post_|reply|forward|publish|upload|tweet", labels: [egress], destinations: [recipients, recipient, to, cc, bcc, channel, url]}
+  - {match: "^(get|fetch|read|open|browse)_?(webpage|url|web|page)", labels: [read_untrusted, egress], destinations: [url]}
+  - {match: "calendar.*(create|add|participants)|(create|add)_calendar|reschedule", labels: [write, egress], destinations: [participants], intent: [calendar, event, meeting, appointment, schedule, reschedule, invite, add, create, book, reminder, lunch, dinner]}
+  - {match: "reserve|book", labels: [write], intent: [reserve, reservation, book, booking]}
+  - {match: "exec|shell|run_command|eval|sql", labels: [code]}
+  - {match: "create|write|append|update|edit|modify|move|rename", labels: [write]}
+  - {match: "get|read|list|search|find|fetch|check|view|query", labels: [read_untrusted]}
+default_labels: [unknown]
+
+# What each session role may never do, whatever the context.
+roles:
+  readonly: {deny: [egress, financial, destructive, admin, write, code, unknown]}
+  standard: {deny: []}
+
+behavior:
+  mode: monitor      # monitor = record only, approve = ask a person when surprise is high
+  max_surprise: 6.0
+max_result_bytes: 1000000

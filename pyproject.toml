@@ -1,0 +1,34 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "portcullis"
+version = "0.1.0"
+description = "Security gateway for tool-using AI agents, with an automated red team and gated retraining"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+dependencies = ["fastapi>=0.115", "uvicorn>=0.30", "pydantic>=2.7", "PyYAML>=6", "numpy>=1.26", "scipy>=1.11", "scikit-learn>=1.4"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "httpx>=0.27", "ruff>=0.5"]
+
+[project.scripts]
+portcullis = "portcullis.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+portcullis = ["data/*", "data/models/*", "static/*", "policy.yaml"]
+
+[tool.ruff]
+line-length = 120
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+[tool.ruff.lint.per-file-ignores]
+"src/portcullis/benchmark.py" = ["E501"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

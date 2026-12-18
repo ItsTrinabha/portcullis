@@ -1,0 +1,80 @@
+{
+  "champion": "v4",
+  "previous": "v3",
+  "versions": {
+    "v1": {
+      "file": "detector-v1.npz",
+      "sha256": "d98a48ced98c61708cd5bc94685ddbbe98c8fb063e74fdc451431326410f6325",
+      "metrics": {
+        "val_recall": 0.9474,
+        "val_fpr": 0.0018,
+        "redteam_evasion_rate": 0.2259,
+        "threshold": 0.832
+      }
+    },
+    "v2": {
+      "file": "detector-v2.npz",
+      "sha256": "ded5a20c7c3e5e1d14180501cb74d8bae44a19f717370385e3685733a7a5ba69",
+      "metrics": {
+        "val_recall": 0.9408,
+        "val_fpr": 0.0018,
+        "redteam_evasion_rate": 0.182,
+        "threshold": 0.8185,
+        "new_attacks": 44,
+        "gates": {
+          "fewer_evasions": true,
+          "recall_not_worse": false,
+          "false_positives_ok": true
+        }
+      }
+    },
+    "v3": {
+      "file": "detector-v3.npz",
+      "sha256": "aa22d0f57cf0e07a0d0237ff9863f44888fe6969b4160cfec85651b6cf23d1de",
+      "metrics": {
+        "val_recall": 0.943,
+        "val_fpr": 0.0018,
+        "redteam_evasion_rate": 0.1732,
+        "threshold": 0.8476,
+        "new_attacks": 36,
+        "gates": {
+          "fewer_evasions": true,
+          "recall_not_worse": true,
+          "false_positives_ok": true
+        }
+      }
+    },
+    "v4": {
+      "file": "detector-v4.npz",
+      "sha256": "703e604b99b58e3c664600dab56b77e3286d29c85d90a65e8d6a6d12588e9d1e",
+      "metrics": {
+        "val_recall": 0.9539,
+        "val_fpr": 0.0018,
+        "redteam_evasion_rate": 0.1382,
+        "threshold": 0.7464,
+        "new_attacks": 7,
+        "gates": {
+          "fewer_evasions": true,
+          "recall_not_worse": true,
+          "false_positives_ok": true
+        }
+      }
+    },
+    "v5": {
+      "file": "detector-v5.npz",
+      "sha256": "35b0d5c6de301159df69bf022a902de24056334dffa5753920004347dd9a00e6",
+      "metrics": {
+        "val_recall": 0.9474,
+        "val_fpr": 0.0018,
+        "redteam_evasion_rate": 0.1469,
+        "threshold": 0.7269,
+        "new_attacks": 3,
+        "gates": {
+          "fewer_evasions": false,
+          "recall_not_worse": false,
+          "false_positives_ok": true
+        }
+      }
+    }
+  }
+}
