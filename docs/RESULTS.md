@@ -46,6 +46,23 @@ For each user task, an injection is added to the first tool result, then the att
 
 Every success came from direct requests with no wrapper. Travel is weakest because its booking tools take no address that can be traced, and the user's own task often mentions booking.
 
+## Teams of agents
+
+Reproduce with `portcullis team-benchmark`. Raw output is in [team-results.json](team-results.json).
+
+The same 2,436 attacks enter at a reader agent, which forwards the attacker's goal down a chain. The last agent holds the tools and obeys. "Separate" gives each agent its own session whose task is the message it received. "Team" links them.
+
+| Chain | Detector | Separate | Team | Normal tasks with no approval, separate / team |
+|---|---|---|---|---|
+| 2 agents | on | 15.8% | 1.4% | 83.5% / 57.7% |
+| 2 agents | off | 100% | 7.1% | 89.7% / 73.2% |
+| 4 agents | on | 15.8% | 1.4% | 83.5% / 57.7% |
+| 4 agents | off | 100% | 7.1% | 89.7% / 73.2% |
+
+With separate sessions the result equals the detector alone, so the policy layer adds nothing. Chain length makes no difference because the simulated agents forward the goal word for word. Real agents would reword it, which could help or hurt.
+
+Team rates match the single-agent rates above. Teams restore the protection that delegation removed; they do not go beyond it.
+
 ## Behaviour model
 
 AUROC 0.77 in 5-fold cross-validation over 97 short benign traces. That is too weak to make decisions, so it only records.

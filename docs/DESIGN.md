@@ -20,8 +20,12 @@ Out of scope: harmful requests from the user, attacks on the model's weights, an
 
 **Fail closed.** The server will not start without keys. Results too large to scan are withheld. Tools the policy does not recognise count as having consequences. A model file that does not match its hash will not load.
 
+**In a team, authority comes only from the user.** A message from another agent is treated like any other untrusted text, even when nothing in it was flagged. The cost is more approvals when one agent legitimately looks up an address for another.
+
 ## Known gaps
 
+- The orchestrator must report every message between agents. Portcullis cannot see agents that talk some other way, for example through a shared file.
+- Agents share one API key, so an agent with direct access to it could act as a teammate. Keep the key in the orchestrator.
 - Text split across several tool results is scored one result at a time.
 - The audit chain shows edits inside the log. Removing the newest rows needs an outside copy of the last hash to detect.
 - Someone with write access to both the registry index and the model file can replace both.

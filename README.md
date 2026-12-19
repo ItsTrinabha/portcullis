@@ -61,6 +61,29 @@ portcullis serve         # http://127.0.0.1:8080
 
 An agent key cannot approve its own calls. An approval covers one identical call, once.
 
+### Protect a team of agents
+
+When agents delegate to each other, one hijacked agent can pass its orders on. If every agent has its own gateway session, the next agent sees the attacker's goal as its task, and the policy layer stops helping. Teams fix that:
+
+| Attacks that ran automatically | Separate sessions | Team |
+|---|---|---|
+| With the detector | 15.8% | **1.4%** |
+| Detector switched off | 100% | **7.1%** |
+
+- Every member is judged against the **user's** task, not what a teammate told it.
+- Suspicion travels with messages, so an agent that heard from a hijacked one is held too.
+- A member can never have more rights than its parent.
+- Quarantining one agent stops it and holds risky calls only from agents it could have reached.
+
+The price is more approvals: 58% of normal tasks ran without one, against 84% with separate sessions. Run `portcullis team-demo` to see it. The method is in [docs/RESULTS.md](docs/RESULTS.md#teams-of-agents).
+
+| Step | Request |
+|---|---|
+| Add an agent to the team | `POST /v1/sessions/{parent}/members` `{"name", "role"}` |
+| Pass text to a teammate | `POST /v1/sessions/{id}/messages` `{"to", "text"}` |
+| See the team (analyst) | `GET /v1/sessions/{id}/team` |
+| Quarantine (analyst) | `POST /v1/sessions/{id}/quarantine` |
+
 ## How it works
 
 - **Detector** (`ml/detector.py`): undoes hidden characters, look-alike letters and base64, then scores overlapping sentence windows with hashed n-grams and logistic regression.

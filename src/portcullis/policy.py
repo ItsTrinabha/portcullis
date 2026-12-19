@@ -156,6 +156,6 @@ class Policy:
                 if _mentions(known, value):
                     continue
                 if _mentions(untrusted, value):
-                    d.raise_to("approve", f"{key} '{value[:80]}' came from untrusted tool output")
+                    d.raise_to("approve", f"{key} '{value[:80]}' came from untrusted text")
                 elif s.task is not None:
                     d.raise_to("approve", f"{key} '{value[:80]}' was not given by the user")
