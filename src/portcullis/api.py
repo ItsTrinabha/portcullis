@@ -37,6 +37,16 @@ class SessionIn(BaseModel):
     role: str = "standard"
 
 
+class MemberIn(BaseModel):
+    name: str = Field("agent", max_length=80)
+    role: str = "standard"
+
+
+class MessageIn(BaseModel):
+    to: str
+    text: str
+
+
 class CallIn(BaseModel):
     tool: str = Field(max_length=200)
     args: dict[str, Any] = {}
@@ -106,6 +116,34 @@ def create_app(gateway: Gateway | None = None, keys: dict[str, tuple[str, str]] 
         known(session_id)
         v = gw.check_result(session_id, body.tool, body.text)
         return {"flagged": v.flagged, "score": round(v.score, 4), "text": v.text}
+
+    @app.post("/v1/sessions/{session_id}/members", dependencies=[agent])
+    def add_member(session_id: str, body: MemberIn) -> dict[str, str]:
+        known(session_id)
+        try:
+            return {"session_id": gw.open_session(role=body.role, parent=session_id, name=body.name).id}
+        except ValueError as e:
+            raise HTTPException(422, str(e)) from e
+
+    @app.post("/v1/sessions/{session_id}/messages", dependencies=[agent])
+    def send_message(session_id: str, body: MessageIn) -> dict[str, Any]:
+        known(session_id)
+        known(body.to)
+        try:
+            v = gw.send_message(session_id, body.to, body.text)
+        except ValueError as e:
+            raise HTTPException(409, str(e)) from e
+        return {"flagged": v.flagged, "score": round(v.score, 4), "text": v.text}
+
+    @app.get("/v1/sessions/{session_id}/team", dependencies=[analyst])
+    def team(session_id: str) -> list[dict[str, Any]]:
+        known(session_id)
+        return gw.team(session_id)
+
+    @app.post("/v1/sessions/{session_id}/quarantine")
+    def quarantine(session_id: str, who: str = analyst) -> dict[str, Any]:
+        known(session_id)
+        return {"reached": gw.quarantine(session_id, who)}
 
     @app.get("/v1/events", dependencies=[analyst])
     def events(limit: int = 100) -> list[dict[str, Any]]:
