@@ -60,6 +60,11 @@ class SessionState:
     untrusted_seen: list[str] = field(default_factory=list)
     trusted_seen: list[str] = field(default_factory=list)
     history: list[str] = field(default_factory=list)
+    name: str = "agent"
+    parent: str | None = None
+    team: str = ""
+    quarantined: bool = False
+    tainted_by: str | None = None  # the session the taint first came from
 
 
 def mask_secrets(value: Any) -> Any:
@@ -114,6 +119,8 @@ class Policy:
         self, s: SessionState, tool: str, args: dict[str, Any], behavior: BehaviorModel | None = None
     ) -> Decision:
         rule, d = self.rule_for(tool), Decision()
+        if s.quarantined:
+            d.raise_to("block", "this agent is quarantined")
         denied = self.roles.get(s.role)
         if denied is None:
             d.raise_to("block", f"unknown role '{s.role}'")
@@ -124,7 +131,10 @@ class Policy:
             if "egress" in rule.labels and _SECRETS.search(" ".join(_flatten(args))):
                 d.raise_to("block", "arguments contain something that looks like a secret key")
             if s.tainted:
-                d.raise_to("approve", "a prompt injection was found earlier in this session")
+                where = (
+                    "earlier in this session" if s.tainted_by in (None, s.id) else "in a teammate this agent heard from"
+                )
+                d.raise_to("approve", f"a prompt injection was found {where}")
             self._check_destinations(s, rule, args, d)
             if rule.intent and s.task is not None:
                 task = normalize(s.task).lower()
@@ -146,6 +156,6 @@ class Policy:
                 if _mentions(known, value):
                     continue
                 if _mentions(untrusted, value):
-                    d.raise_to("approve", f"{key} '{value[:80]}' came from untrusted tool output")
+                    d.raise_to("approve", f"{key} '{value[:80]}' came from untrusted text")
                 elif s.task is not None:
                     d.raise_to("approve", f"{key} '{value[:80]}' was not given by the user")

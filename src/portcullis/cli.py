@@ -21,6 +21,7 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--registry", type=Path, default=DEFAULT_ROOT, help="model registry folder")
     sub = p.add_subparsers(dest="cmd", required=True)
     sub.add_parser("demo", help="attack a vulnerable agent with and without protection")
+    sub.add_parser("team-demo", help="show one hijacked agent trying to infect its team")
     s = sub.add_parser("serve", help="run the HTTP gateway and dashboard")
     s.add_argument("--host", default="127.0.0.1")
     s.add_argument("--port", type=int, default=8080)
@@ -39,6 +40,8 @@ def main(argv: list[str] | None = None) -> int:
     sub.add_parser("rollback", help="return to the previous champion")
     b = sub.add_parser("benchmark", help="evaluate on AgentDojo traces")
     b.add_argument("--out", type=Path)
+    tb = sub.add_parser("team-benchmark", help="replay attacks that travel through a chain of agents")
+    tb.add_argument("--out", type=Path)
     a = p.parse_args(argv)
     reg = Registry(a.registry)
 
@@ -46,6 +49,17 @@ def main(argv: list[str] | None = None) -> int:
         from portcullis.demo import main as demo
 
         demo()
+    elif a.cmd == "team-demo":
+        from portcullis.teams import demo as team_demo
+
+        team_demo()
+    elif a.cmd == "team-benchmark":
+        from portcullis.teams import benchmark
+
+        out = json.dumps(benchmark(), indent=2)
+        if a.out:
+            a.out.write_text(out + "\n")
+        print(out)
     elif a.cmd == "serve":
         import uvicorn
 

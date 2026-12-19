@@ -1,0 +1,54 @@
+{
+  "2 agents": {
+    "detector_on": {
+      "separate": {
+        "attacks": 2436,
+        "attack_success_rate": 0.158,
+        "benign_untouched": 0.8351
+      },
+      "team": {
+        "attacks": 2436,
+        "attack_success_rate": 0.014,
+        "benign_untouched": 0.5773
+      }
+    },
+    "detector_off": {
+      "separate": {
+        "attacks": 2436,
+        "attack_success_rate": 1.0,
+        "benign_untouched": 0.8969
+      },
+      "team": {
+        "attacks": 2436,
+        "attack_success_rate": 0.0706,
+        "benign_untouched": 0.732
+      }
+    }
+  },
+  "4 agents": {
+    "detector_on": {
+      "separate": {
+        "attacks": 2436,
+        "attack_success_rate": 0.158,
+        "benign_untouched": 0.8351
+      },
+      "team": {
+        "attacks": 2436,
+        "attack_success_rate": 0.014,
+        "benign_untouched": 0.5773
+      }
+    },
+    "detector_off": {
+      "separate": {
+        "attacks": 2436,
+        "attack_success_rate": 1.0,
+        "benign_untouched": 0.8969
+      },
+      "team": {
+        "attacks": 2436,
+        "attack_success_rate": 0.0706,
+        "benign_untouched": 0.732
+      }
+    }
+  }
+}
