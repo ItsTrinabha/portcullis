@@ -23,10 +23,19 @@ Tested on 2,436 replayed attacks built from [AgentDojo](https://github.com/ethz-
 |---|---|---|
 | No defence | 100% | 100% |
 | Detector only | 15.8% | 100% |
-| Policy only | 7.1% | 73.2% |
-| **Both** | **1.4%** | **69.1%** |
+| Policy only | 4.9% | 59.8% |
+| **Both** | **0.9%** | **57.7%** |
 
-The cost is real: 31% of normal tasks pause for a person at least once, and 17.5% lose some harmless text. Scanning a result takes 1.4 ms at the median on a 2-core CPU. This is a replay, not an official AgentDojo score. Read [docs/RESULTS.md](docs/RESULTS.md) for the method, the weak spots and what these numbers do not show.
+The cost is real: 42% of normal tasks pause for a person at least once, and 17.5% lose some harmless text. Scanning a result takes 1.4 ms at the median on a 2-core CPU. This is a replay, not an official AgentDojo score. Read [docs/RESULTS.md](docs/RESULTS.md) for the method, the weak spots and what these numbers do not show.
+
+AgentDojo's tool names were in view when the policy was written, so it was also tested on tool names from real MCP servers, with a user who only asked for a summary:
+
+| Tools that can act, allowed with no approval | First version | Now |
+|---|---|---|
+| 11 servers used while fixing this | 62 of 67 | 0 of 67 |
+| **7 servers not looked at until the fix was frozen** | **59 of 77** | **2 of 77** |
+
+On the unseen servers, 28 of 126 harmless reads are now held too, up from 3. See [evals/mcp_tools](evals/mcp_tools/README.md).
 
 ## Try it
 
@@ -64,7 +73,7 @@ An agent key cannot approve its own calls. An approval covers one identical call
 ## How it works
 
 - **Detector** (`ml/detector.py`): undoes hidden characters, look-alike letters and base64, then scores overlapping sentence windows with hashed n-grams and logistic regression.
-- **Policy** (`policy.py`, `policy.yaml`): labels each tool by what it can do. An address or account that came from untrusted text, not from the user, needs approval.
+- **Policy** (`policy.py`, `policy.yaml`): labels each tool by what it can do. An address or account that came from untrusted text, not from the user, needs approval. So do tools it does not recognise.
 - **Red team** (`redteam/swarm.py`): a planner, attacker and critic search for payloads that get through. It is an evolutionary search and needs no language model or API key.
 - **Retraining** (`ml/train.py`): adds those payloads to the training data. A new model goes live only if it has fewer evasions, no real loss of recall and no extra false positives. In the shipped registry, v2 and v5 were rejected.
 - **Registry** (`ml/registry.py`): versions, SHA-256 checks, rollback, and no pickle files.
@@ -75,7 +84,7 @@ Design choices are explained in [docs/DESIGN.md](docs/DESIGN.md).
 ## Limits
 
 - Sessions and pending approvals live in memory, so run one process.
-- Tool labels come from name patterns. Review `policy.yaml` for your own tools.
+- Tool labels come from name patterns. Review `policy.yaml` for your own tools: unrecognised ones are held, and a misleading name can still be mislabelled.
 - The detector is trained on English.
 - It has not been tested against a live language model or in production.
 

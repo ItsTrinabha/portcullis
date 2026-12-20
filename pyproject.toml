@@ -29,6 +29,7 @@ line-length = 120
 select = ["E", "F", "I", "B", "UP"]
 [tool.ruff.lint.per-file-ignores]
 "src/portcullis/benchmark.py" = ["E501"]
+"evals/**" = ["E501"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

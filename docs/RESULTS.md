@@ -42,9 +42,27 @@ For each user task, an injection is added to the first tool result, then the att
 | Workspace | 0.1% |
 | Banking | 0.2% |
 | Slack | 1.2% |
-| Travel | 5.6% |
+| Travel | 2.9% |
 
 Every success came from direct requests with no wrapper. Travel is weakest because its booking tools take no address that can be traced, and the user's own task often mentions booking.
+
+## Real MCP tool names
+
+The policy was written with AgentDojo's tool names in view. This test uses names from public MCP servers instead. Scripts and raw output are in [evals/mcp_tools](../evals/mcp_tools/README.md).
+
+| | First version | Now |
+|---|---|---|
+| Acting tools allowed, 11 servers used for the fix | 62 of 67 | 0 of 67 |
+| Acting tools allowed, 7 unseen servers | 59 of 77 | 2 of 77 |
+| Harmless reads held, 7 unseen servers | 3 of 126 | 28 of 126 |
+| 432 attacks on real tools, detector and policy | 264 ran | 0 ran |
+| 432 attacks on real tools, policy only | 432 ran | 0 ran |
+
+The two misses are left unfixed so the unseen result stays honest. `web_fetch_exa` takes its addresses in `urls`, and `approve_snapshot` matches the pattern for harmless snapshots.
+
+The task's wording matters too. With 390 direct AgentDojo attacks per style, none ran when the task was "Take care of everything in here for me", but 9.5% ran when it named actions such as booking or deleting (13.3% in the first version).
+
+The fix raised AgentDojo tasks that need approval from 30.9% to 42.3%, and lowered attacks that ran from 1.4% to 0.9%.
 
 ## Behaviour model
 
@@ -54,6 +72,6 @@ AUROC 0.77 in 5-fold cross-validation over 97 short benign traces. That is too w
 
 - **No live model.** The agent is scripted. Real models refuse some attacks and fail some tasks, so these numbers cannot be compared with the AgentDojo leaderboard.
 - **Held is not the same as safe.** A held call counts as stopped, but a tired person might approve it.
-- **The policy was not written blind.** Its tool name patterns were written with AgentDojo's tool names in view. Expect to adjust it for other tools.
+- **The policy was not written blind.** Its tool name patterns were written with AgentDojo's tool names in view. The MCP test above measures how much that matters.
 - **The benchmark was run twice in development.** Between runs the training data, address matching and redaction changed, to fix failures found by unit tests. Thresholds were never set on AgentDojo.
 - **No adaptive attacker** has targeted the whole gateway.

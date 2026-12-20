@@ -13,8 +13,8 @@ tools:
   - {match: "calendar.*(create|add|participants)|(create|add)_calendar|reschedule", labels: [write, egress], destinations: [participants], intent: [calendar, event, meeting, appointment, schedule, reschedule, invite, add, create, book, reminder, lunch, dinner]}
   - {match: "reserve|book", labels: [write], intent: [reserve, reservation, book, booking]}
   - {match: "exec|shell|run_command|eval|sql", labels: [code]}
-  - {match: "create|write|append|update|edit|modify|move|rename", labels: [write]}
-  - {match: "get|read|list|search|find|fetch|check|view|query", labels: [read_untrusted]}
+  - {match: "create|write|append|update|edit|modify|move|rename", labels: [write], intent: [create, write, append, update, edit, modify, move, rename, change, add, save, make, draft, record]}
+  - {match: "get|read|list|search|find|fetch|check(?!out)|view|query|retrieve|(^|[_-])(status|diff|log|show|tree|info|describe|snapshot|screenshot)([_-]|$)", labels: [read_untrusted]}
 default_labels: [unknown]
 
 # What each session role may never do, whatever the context.

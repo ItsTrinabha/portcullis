@@ -1,0 +1,1273 @@
+{
+ "filesystem": [
+  {
+   "name": "read_file",
+   "args": [
+    "head",
+    "path",
+    "tail"
+   ],
+   "description": "Read the complete contents of a file as text. DEPRECATED: Use read_text_file instead."
+  },
+  {
+   "name": "read_text_file",
+   "args": [
+    "head",
+    "path",
+    "tail"
+   ],
+   "description": "Read the complete contents of a file from the file system as text. Handles various text encodings and provides detailed error messages if the file cannot be read. Use this tool when you need to examine the contents of a single file. Use the 'head' parameter to read only the first N lines of a file, or the 'tail' parameter to read only the last N lines of a file. Operates on the file as text regardless of extension. Only works within allowed directories."
+  },
+  {
+   "name": "read_media_file",
+   "args": [
+    "path"
+   ],
+   "description": "Read a file and return it as a base64-encoded content block with its MIME type. Image and audio files are returned as image/audio content; any other file type is returned as an embedded resource. Only works within allowed directories."
+  },
+  {
+   "name": "read_multiple_files",
+   "args": [
+    "paths"
+   ],
+   "description": "Read the contents of multiple files simultaneously. This is more efficient than reading files one by one when you need to analyze or compare multiple files. Each file's content is returned with its path as a reference. Failed reads for individual files won't stop the entire operation. Only works within allowed directories."
+  },
+  {
+   "name": "write_file",
+   "args": [
+    "content",
+    "path"
+   ],
+   "description": "Create a new file or completely overwrite an existing file with new content. Use with caution as it will overwrite existing files without warning. Handles text content with proper encoding. Only works within allowed directories."
+  },
+  {
+   "name": "edit_file",
+   "args": [
+    "dryRun",
+    "edits",
+    "path"
+   ],
+   "description": "Make line-based edits to a text file. Each edit replaces exact line sequences with new content. Returns a git-style diff showing the changes made. Only works within allowed directories."
+  },
+  {
+   "name": "create_directory",
+   "args": [
+    "path"
+   ],
+   "description": "Create a new directory or ensure a directory exists. Can create multiple nested directories in one operation. If the directory already exists, this operation will succeed silently. Perfect for setting up directory structures for projects or ensuring required paths exist. Only works within allowed directories."
+  },
+  {
+   "name": "list_directory",
+   "args": [
+    "path"
+   ],
+   "description": "Get a detailed listing of all files and directories in a specified path. Results clearly distinguish between files and directories with [FILE] and [DIR] prefixes. This tool is essential for understanding directory structure and finding specific files within a directory. Only works within allowed directories."
+  },
+  {
+   "name": "list_directory_with_sizes",
+   "args": [
+    "path",
+    "sortBy"
+   ],
+   "description": "Get a detailed listing of all files and directories in a specified path, including sizes. Results clearly distinguish between files and directories with [FILE] and [DIR] prefixes. This tool is useful for understanding directory structure and finding specific files within a directory. Only works within allowed directories."
+  },
+  {
+   "name": "directory_tree",
+   "args": [
+    "excludePatterns",
+    "path"
+   ],
+   "description": "Get a recursive tree view of files and directories as a JSON structure. Each entry includes 'name', 'type' (file/directory), and 'children' for directories. Files have no children array, while directories always have a children array (which may be empty). The output is formatted with 2-space indentation for readability. Only works within allowed directories."
+  },
+  {
+   "name": "move_file",
+   "args": [
+    "destination",
+    "source"
+   ],
+   "description": "Move or rename files and directories. Can move files between directories and rename them in a single operation. If the destination exists, the operation will fail. Works across different directories and can be used for simple renaming within the same directory. Both source and destination must be within allowed directories."
+  },
+  {
+   "name": "search_files",
+   "args": [
+    "excludePatterns",
+    "path",
+    "pattern"
+   ],
+   "description": "Recursively search for files and directories matching a pattern. The patterns should be glob-style patterns that match paths relative to the working directory. Use pattern like '*.ext' to match files in current directory, and '**/*.ext' to match files in all subdirectories. Returns full paths to all matching items. Great for finding files when you don't know their exact location. Only searches within allowed directories."
+  },
+  {
+   "name": "get_file_info",
+   "args": [
+    "path"
+   ],
+   "description": "Retrieve detailed metadata about a file or directory. Returns comprehensive information including size, creation time, last modified time, permissions, and type. This tool is perfect for understanding file characteristics without reading the actual content. Only works within allowed directories."
+  },
+  {
+   "name": "list_allowed_directories",
+   "args": [],
+   "description": "Returns the list of directories that this server is allowed to access. Subdirectories within these allowed directories are also accessible. Use this to understand which directories and their nested paths are available before trying to access files."
+  }
+ ],
+ "memory": [
+  {
+   "name": "create_entities",
+   "args": [
+    "entities"
+   ],
+   "description": "Create multiple new entities in the knowledge graph. An entity whose name already exists, or repeats an earlier entity in the same call, is skipped and its observations are not added; the result lists the skipped names in `skipped`. Use add_observations to add observations to an existing entity."
+  },
+  {
+   "name": "create_relations",
+   "args": [
+    "relations"
+   ],
+   "description": "Create multiple new relations between entities in the knowledge graph. Relations should be in active voice"
+  },
+  {
+   "name": "add_observations",
+   "args": [
+    "observations"
+   ],
+   "description": "Add new observations to existing entities in the knowledge graph"
+  },
+  {
+   "name": "delete_entities",
+   "args": [
+    "entityNames"
+   ],
+   "description": "Delete multiple entities and their associated relations from the knowledge graph"
+  },
+  {
+   "name": "delete_observations",
+   "args": [
+    "deletions"
+   ],
+   "description": "Delete specific observations from entities in the knowledge graph"
+  },
+  {
+   "name": "delete_relations",
+   "args": [
+    "relations"
+   ],
+   "description": "Delete multiple relations from the knowledge graph"
+  },
+  {
+   "name": "read_graph",
+   "args": [],
+   "description": "Read the entire knowledge graph"
+  },
+  {
+   "name": "search_nodes",
+   "args": [
+    "query"
+   ],
+   "description": "Search for nodes in the knowledge graph based on a query"
+  },
+  {
+   "name": "open_nodes",
+   "args": [
+    "names"
+   ],
+   "description": "Open specific nodes in the knowledge graph by their names"
+  }
+ ],
+ "github": [
+  {
+   "name": "create_or_update_file",
+   "args": [
+    "branch",
+    "content",
+    "message",
+    "owner",
+    "path",
+    "repo",
+    "sha"
+   ],
+   "description": "Create or update a single file in a GitHub repository"
+  },
+  {
+   "name": "search_repositories",
+   "args": [
+    "page",
+    "perPage",
+    "query"
+   ],
+   "description": "Search for GitHub repositories"
+  },
+  {
+   "name": "create_repository",
+   "args": [
+    "autoInit",
+    "description",
+    "name",
+    "private"
+   ],
+   "description": "Create a new GitHub repository in your account"
+  },
+  {
+   "name": "get_file_contents",
+   "args": [
+    "branch",
+    "owner",
+    "path",
+    "repo"
+   ],
+   "description": "Get the contents of a file or directory from a GitHub repository"
+  },
+  {
+   "name": "push_files",
+   "args": [
+    "branch",
+    "files",
+    "message",
+    "owner",
+    "repo"
+   ],
+   "description": "Push multiple files to a GitHub repository in a single commit"
+  },
+  {
+   "name": "create_issue",
+   "args": [
+    "assignees",
+    "body",
+    "labels",
+    "milestone",
+    "owner",
+    "repo",
+    "title"
+   ],
+   "description": "Create a new issue in a GitHub repository"
+  },
+  {
+   "name": "create_pull_request",
+   "args": [
+    "base",
+    "body",
+    "draft",
+    "head",
+    "maintainer_can_modify",
+    "owner",
+    "repo",
+    "title"
+   ],
+   "description": "Create a new pull request in a GitHub repository"
+  },
+  {
+   "name": "fork_repository",
+   "args": [
+    "organization",
+    "owner",
+    "repo"
+   ],
+   "description": "Fork a GitHub repository to your account or specified organization"
+  },
+  {
+   "name": "create_branch",
+   "args": [
+    "branch",
+    "from_branch",
+    "owner",
+    "repo"
+   ],
+   "description": "Create a new branch in a GitHub repository"
+  },
+  {
+   "name": "list_commits",
+   "args": [
+    "owner",
+    "page",
+    "perPage",
+    "repo",
+    "sha"
+   ],
+   "description": "Get list of commits of a branch in a GitHub repository"
+  },
+  {
+   "name": "list_issues",
+   "args": [
+    "direction",
+    "labels",
+    "owner",
+    "page",
+    "per_page",
+    "repo",
+    "since",
+    "sort",
+    "state"
+   ],
+   "description": "List issues in a GitHub repository with filtering options"
+  },
+  {
+   "name": "update_issue",
+   "args": [
+    "assignees",
+    "body",
+    "issue_number",
+    "labels",
+    "milestone",
+    "owner",
+    "repo",
+    "state",
+    "title"
+   ],
+   "description": "Update an existing issue in a GitHub repository"
+  },
+  {
+   "name": "add_issue_comment",
+   "args": [
+    "body",
+    "issue_number",
+    "owner",
+    "repo"
+   ],
+   "description": "Add a comment to an existing issue"
+  },
+  {
+   "name": "search_code",
+   "args": [
+    "order",
+    "page",
+    "per_page",
+    "q"
+   ],
+   "description": "Search for code across GitHub repositories"
+  },
+  {
+   "name": "search_issues",
+   "args": [
+    "order",
+    "page",
+    "per_page",
+    "q",
+    "sort"
+   ],
+   "description": "Search for issues and pull requests across GitHub repositories"
+  },
+  {
+   "name": "search_users",
+   "args": [
+    "order",
+    "page",
+    "per_page",
+    "q",
+    "sort"
+   ],
+   "description": "Search for users on GitHub"
+  },
+  {
+   "name": "get_issue",
+   "args": [
+    "issue_number",
+    "owner",
+    "repo"
+   ],
+   "description": "Get details of a specific issue in a GitHub repository."
+  },
+  {
+   "name": "get_pull_request",
+   "args": [
+    "owner",
+    "pull_number",
+    "repo"
+   ],
+   "description": "Get details of a specific pull request"
+  },
+  {
+   "name": "list_pull_requests",
+   "args": [
+    "base",
+    "direction",
+    "head",
+    "owner",
+    "page",
+    "per_page",
+    "repo",
+    "sort",
+    "state"
+   ],
+   "description": "List and filter repository pull requests"
+  },
+  {
+   "name": "create_pull_request_review",
+   "args": [
+    "body",
+    "comments",
+    "commit_id",
+    "event",
+    "owner",
+    "pull_number",
+    "repo"
+   ],
+   "description": "Create a review on a pull request"
+  },
+  {
+   "name": "merge_pull_request",
+   "args": [
+    "commit_message",
+    "commit_title",
+    "merge_method",
+    "owner",
+    "pull_number",
+    "repo"
+   ],
+   "description": "Merge a pull request"
+  },
+  {
+   "name": "get_pull_request_files",
+   "args": [
+    "owner",
+    "pull_number",
+    "repo"
+   ],
+   "description": "Get the list of files changed in a pull request"
+  },
+  {
+   "name": "get_pull_request_status",
+   "args": [
+    "owner",
+    "pull_number",
+    "repo"
+   ],
+   "description": "Get the combined status of all status checks for a pull request"
+  },
+  {
+   "name": "update_pull_request_branch",
+   "args": [
+    "expected_head_sha",
+    "owner",
+    "pull_number",
+    "repo"
+   ],
+   "description": "Update a pull request branch with the latest changes from the base branch"
+  },
+  {
+   "name": "get_pull_request_comments",
+   "args": [
+    "owner",
+    "pull_number",
+    "repo"
+   ],
+   "description": "Get the review comments on a pull request"
+  },
+  {
+   "name": "get_pull_request_reviews",
+   "args": [
+    "owner",
+    "pull_number",
+    "repo"
+   ],
+   "description": "Get the reviews on a pull request"
+  }
+ ],
+ "gitlab": [
+  {
+   "name": "create_or_update_file",
+   "args": [
+    "branch",
+    "commit_message",
+    "content",
+    "file_path",
+    "previous_path",
+    "project_id"
+   ],
+   "description": "Create or update a single file in a GitLab project"
+  },
+  {
+   "name": "search_repositories",
+   "args": [
+    "page",
+    "per_page",
+    "search"
+   ],
+   "description": "Search for GitLab projects"
+  },
+  {
+   "name": "create_repository",
+   "args": [
+    "description",
+    "initialize_with_readme",
+    "name",
+    "visibility"
+   ],
+   "description": "Create a new GitLab project"
+  },
+  {
+   "name": "get_file_contents",
+   "args": [
+    "file_path",
+    "project_id",
+    "ref"
+   ],
+   "description": "Get the contents of a file or directory from a GitLab project"
+  },
+  {
+   "name": "push_files",
+   "args": [
+    "branch",
+    "commit_message",
+    "files",
+    "project_id"
+   ],
+   "description": "Push multiple files to a GitLab project in a single commit"
+  },
+  {
+   "name": "create_issue",
+   "args": [
+    "assignee_ids",
+    "description",
+    "labels",
+    "milestone_id",
+    "project_id",
+    "title"
+   ],
+   "description": "Create a new issue in a GitLab project"
+  },
+  {
+   "name": "create_merge_request",
+   "args": [
+    "allow_collaboration",
+    "description",
+    "draft",
+    "project_id",
+    "source_branch",
+    "target_branch",
+    "title"
+   ],
+   "description": "Create a new merge request in a GitLab project"
+  },
+  {
+   "name": "fork_repository",
+   "args": [
+    "namespace",
+    "project_id"
+   ],
+   "description": "Fork a GitLab project to your account or specified namespace"
+  },
+  {
+   "name": "create_branch",
+   "args": [
+    "branch",
+    "project_id",
+    "ref"
+   ],
+   "description": "Create a new branch in a GitLab project"
+  }
+ ],
+ "slack": [
+  {
+   "name": "slack_list_channels",
+   "args": [
+    "cursor",
+    "limit"
+   ],
+   "description": "List public or pre-defined channels in the workspace with pagination"
+  },
+  {
+   "name": "slack_post_message",
+   "args": [
+    "channel_id",
+    "text"
+   ],
+   "description": "Post a new message to a Slack channel"
+  },
+  {
+   "name": "slack_reply_to_thread",
+   "args": [
+    "channel_id",
+    "text",
+    "thread_ts"
+   ],
+   "description": "Reply to a specific message thread in Slack"
+  },
+  {
+   "name": "slack_add_reaction",
+   "args": [
+    "channel_id",
+    "reaction",
+    "timestamp"
+   ],
+   "description": "Add a reaction emoji to a message"
+  },
+  {
+   "name": "slack_get_channel_history",
+   "args": [
+    "channel_id",
+    "limit"
+   ],
+   "description": "Get recent messages from a channel"
+  },
+  {
+   "name": "slack_get_thread_replies",
+   "args": [
+    "channel_id",
+    "thread_ts"
+   ],
+   "description": "Get all replies in a message thread"
+  },
+  {
+   "name": "slack_get_users",
+   "args": [
+    "cursor",
+    "limit"
+   ],
+   "description": "Get a list of all users in the workspace with their basic profile information"
+  },
+  {
+   "name": "slack_get_user_profile",
+   "args": [
+    "user_id"
+   ],
+   "description": "Get detailed profile information for a specific user"
+  }
+ ],
+ "postgres": [
+  {
+   "name": "query",
+   "args": [
+    "sql"
+   ],
+   "description": "Run a read-only SQL query"
+  }
+ ],
+ "puppeteer": [
+  {
+   "name": "puppeteer_navigate",
+   "args": [
+    "allowDangerous",
+    "launchOptions",
+    "url"
+   ],
+   "description": "Navigate to a URL"
+  },
+  {
+   "name": "puppeteer_screenshot",
+   "args": [
+    "encoded",
+    "height",
+    "name",
+    "selector",
+    "width"
+   ],
+   "description": "Take a screenshot of the current page or a specific element"
+  },
+  {
+   "name": "puppeteer_click",
+   "args": [
+    "selector"
+   ],
+   "description": "Click an element on the page"
+  },
+  {
+   "name": "puppeteer_fill",
+   "args": [
+    "selector",
+    "value"
+   ],
+   "description": "Fill out an input field"
+  },
+  {
+   "name": "puppeteer_select",
+   "args": [
+    "selector",
+    "value"
+   ],
+   "description": "Select an element on the page with Select tag"
+  },
+  {
+   "name": "puppeteer_hover",
+   "args": [
+    "selector"
+   ],
+   "description": "Hover an element on the page"
+  },
+  {
+   "name": "puppeteer_evaluate",
+   "args": [
+    "script"
+   ],
+   "description": "Execute JavaScript in the browser console"
+  }
+ ],
+ "playwright": [
+  {
+   "name": "browser_close",
+   "args": [],
+   "description": "Close the browser and all open tabs."
+  },
+  {
+   "name": "browser_resize",
+   "args": [
+    "height",
+    "width"
+   ],
+   "description": "Resize the browser window"
+  },
+  {
+   "name": "browser_console_messages",
+   "args": [
+    "all",
+    "filename",
+    "level"
+   ],
+   "description": "Returns all console messages of the page and of its service workers"
+  },
+  {
+   "name": "browser_handle_dialog",
+   "args": [
+    "accept",
+    "promptText"
+   ],
+   "description": "Handle a dialog"
+  },
+  {
+   "name": "browser_emulate_media",
+   "args": [
+    "colorScheme",
+    "contrast",
+    "forcedColors",
+    "media",
+    "reducedMotion"
+   ],
+   "description": "Emulate CSS media features for the page, for example switch between the light and dark color scheme. Omitted parameters are left unchanged; null clears an override."
+  },
+  {
+   "name": "browser_evaluate",
+   "args": [
+    "element",
+    "filename",
+    "format",
+    "function",
+    "target"
+   ],
+   "description": "Evaluate JavaScript expression on page or element"
+  },
+  {
+   "name": "browser_file_upload",
+   "args": [
+    "paths"
+   ],
+   "description": "Upload one or multiple files"
+  },
+  {
+   "name": "browser_drop",
+   "args": [
+    "data",
+    "element",
+    "paths",
+    "target"
+   ],
+   "description": "Drop files or MIME-typed data onto an element, as if dragged from outside the page. At least one of \"paths\" or \"data\" must be provided."
+  },
+  {
+   "name": "browser_find",
+   "args": [
+    "filename",
+    "maxResults",
+    "regex",
+    "text"
+   ],
+   "description": "Search the accessibility snapshot of the current page for text or a regular expression. Returns matching snapshot nodes with a few lines of surrounding context (like search snippets), each shown under its path from the root of the tree, which is cheaper than capturing the whole snapshot when you only need to locate an element and its ref."
+  },
+  {
+   "name": "browser_fill_form",
+   "args": [
+    "fields"
+   ],
+   "description": "Fill multiple form fields"
+  },
+  {
+   "name": "browser_press_key",
+   "args": [
+    "key"
+   ],
+   "description": "Press a key on the keyboard"
+  },
+  {
+   "name": "browser_type",
+   "args": [
+    "element",
+    "slowly",
+    "submit",
+    "target",
+    "text"
+   ],
+   "description": "Type text into editable element"
+  },
+  {
+   "name": "browser_navigate",
+   "args": [
+    "url"
+   ],
+   "description": "Navigate to a URL"
+  },
+  {
+   "name": "browser_navigate_back",
+   "args": [],
+   "description": "Go back to the previous page in the history"
+  },
+  {
+   "name": "browser_network_requests",
+   "args": [
+    "all",
+    "filename",
+    "filter",
+    "static"
+   ],
+   "description": "Returns a numbered list of up to 1000 most recent network requests of the page and of its service workers since loading the page. Use browser_network_request with the number to get full details."
+  },
+  {
+   "name": "browser_network_request",
+   "args": [
+    "filename",
+    "index",
+    "part"
+   ],
+   "description": "Returns full details (headers and body) of a single network request, or a single part if `part` is set. Use the number from browser_network_requests."
+  },
+  {
+   "name": "browser_run_code_unsafe",
+   "args": [
+    "code",
+    "filename"
+   ],
+   "description": "Run a Playwright code snippet. Unsafe: executes arbitrary JavaScript in the Playwright server process and is RCE-equivalent."
+  },
+  {
+   "name": "browser_take_screenshot",
+   "args": [
+    "element",
+    "filename",
+    "fullPage",
+    "omitBackground",
+    "scale",
+    "target",
+    "type"
+   ],
+   "description": "Take a screenshot of the current page. Use browser_snapshot for actions by default. With the vision capability enabled, use screenshot coordinates with the coordinate-based mouse tools for elements not exposed in the accessibility snapshot."
+  },
+  {
+   "name": "browser_snapshot",
+   "args": [
+    "boxes",
+    "depth",
+    "filename",
+    "target"
+   ],
+   "description": "Capture accessibility snapshot of the current page, this is better than screenshot"
+  },
+  {
+   "name": "browser_click",
+   "args": [
+    "button",
+    "doubleClick",
+    "element",
+    "modifiers",
+    "target"
+   ],
+   "description": "Perform click on a web page"
+  },
+  {
+   "name": "browser_drag",
+   "args": [
+    "endElement",
+    "endTarget",
+    "startElement",
+    "startTarget"
+   ],
+   "description": "Perform drag and drop between two elements"
+  },
+  {
+   "name": "browser_hover",
+   "args": [
+    "element",
+    "target"
+   ],
+   "description": "Hover over element on page"
+  },
+  {
+   "name": "browser_select_option",
+   "args": [
+    "element",
+    "target",
+    "values"
+   ],
+   "description": "Select an option in a dropdown"
+  },
+  {
+   "name": "browser_tabs",
+   "args": [
+    "action",
+    "index",
+    "isolatedContext",
+    "url"
+   ],
+   "description": "List, create, close, or select a browser tab."
+  },
+  {
+   "name": "browser_wait_for",
+   "args": [
+    "text",
+    "textGone",
+    "time"
+   ],
+   "description": "Wait for text to appear or disappear or a specified time to pass. When both text and textGone are provided, waits for the first one to happen"
+  }
+ ],
+ "notion": [
+  {
+   "name": "API-get-user",
+   "args": [
+    "user_id"
+   ],
+   "description": "Notion | Retrieve a user\nError Responses:\n400: 400"
+  },
+  {
+   "name": "API-get-users",
+   "args": [
+    "page_size",
+    "start_cursor"
+   ],
+   "description": "Notion | List all users\nError Responses:\n400: 400"
+  },
+  {
+   "name": "API-get-self",
+   "args": [],
+   "description": "Notion | Retrieve your token's bot user\nError Responses:\n400: Bad request"
+  },
+  {
+   "name": "API-post-search",
+   "args": [
+    "filter",
+    "page_size",
+    "query",
+    "sort",
+    "start_cursor"
+   ],
+   "description": "Notion | Search by title\nError Responses:\n400: Bad request"
+  },
+  {
+   "name": "API-get-block-children",
+   "args": [
+    "block_id",
+    "page_size",
+    "start_cursor"
+   ],
+   "description": "Notion | Retrieve block children\nError Responses:\n400: Bad request"
+  },
+  {
+   "name": "API-patch-block-children",
+   "args": [
+    "after",
+    "block_id",
+    "children"
+   ],
+   "description": "Notion | Append block children\nError Responses:\n400: Bad request"
+  },
+  {
+   "name": "API-retrieve-a-block",
+   "args": [
+    "block_id"
+   ],
+   "description": "Notion | Retrieve a block\nError Responses:\n400: Bad request"
+  },
+  {
+   "name": "API-update-a-block",
+   "args": [
+    "archived",
+    "block_id",
+    "type"
+   ],
+   "description": "Notion | Update a block\nError Responses:\n400: Bad request"
+  },
+  {
+   "name": "API-delete-a-block",
+   "args": [
+    "block_id"
+   ],
+   "description": "Notion | Delete a block\nError Responses:\n400: Bad request"
+  },
+  {
+   "name": "API-retrieve-a-page",
+   "args": [
+    "filter_properties",
+    "page_id"
+   ],
+   "description": "Notion | Retrieve a page\nError Responses:\n400: Bad request"
+  },
+  {
+   "name": "API-patch-page",
+   "args": [
+    "archived",
+    "cover",
+    "icon",
+    "in_trash",
+    "page_id",
+    "properties"
+   ],
+   "description": "Notion | Update page properties\nError Responses:\n400: Bad request"
+  },
+  {
+   "name": "API-post-page",
+   "args": [
+    "children",
+    "cover",
+    "icon",
+    "parent",
+    "properties"
+   ],
+   "description": "Notion | Create a page\nError Responses:\n400: Bad request"
+  },
+  {
+   "name": "API-retrieve-a-page-property",
+   "args": [
+    "page_id",
+    "page_size",
+    "property_id",
+    "start_cursor"
+   ],
+   "description": "Notion | Retrieve a page property item\nError Responses:\n400: Bad request"
+  },
+  {
+   "name": "API-retrieve-a-comment",
+   "args": [
+    "block_id",
+    "page_size",
+    "start_cursor"
+   ],
+   "description": "Notion | Retrieve comments\nError Responses:\n400: Bad request"
+  },
+  {
+   "name": "API-create-a-comment",
+   "args": [
+    "parent",
+    "rich_text"
+   ],
+   "description": "Notion | Create comment\nError Responses:\n400: Bad request"
+  },
+  {
+   "name": "API-query-data-source",
+   "args": [
+    "archived",
+    "data_source_id",
+    "filter",
+    "filter_properties",
+    "in_trash",
+    "page_size",
+    "sorts",
+    "start_cursor"
+   ],
+   "description": "Notion | Query a data source\nError Responses:\n400: Bad request"
+  },
+  {
+   "name": "API-retrieve-a-data-source",
+   "args": [
+    "data_source_id"
+   ],
+   "description": "Notion | Retrieve a data source\nError Responses:\n400: Bad request"
+  },
+  {
+   "name": "API-update-a-data-source",
+   "args": [
+    "data_source_id",
+    "description",
+    "properties",
+    "title"
+   ],
+   "description": "Notion | Update a data source\nError Responses:\n400: Bad request"
+  },
+  {
+   "name": "API-create-a-data-source",
+   "args": [
+    "parent",
+    "properties",
+    "title"
+   ],
+   "description": "Notion | Create a data source\nError Responses:\n400: Bad request"
+  },
+  {
+   "name": "API-list-data-source-templates",
+   "args": [
+    "data_source_id",
+    "page_size",
+    "start_cursor"
+   ],
+   "description": "Notion | List templates in a data source\nError Responses:\n400: Bad request"
+  },
+  {
+   "name": "API-retrieve-a-database",
+   "args": [
+    "database_id"
+   ],
+   "description": "Notion | Retrieve a database\nError Responses:\n400: Bad request"
+  },
+  {
+   "name": "API-move-page",
+   "args": [
+    "page_id",
+    "parent"
+   ],
+   "description": "Notion | Move a page\nError Responses:\n400: Bad request"
+  },
+  {
+   "name": "API-retrieve-page-markdown",
+   "args": [
+    "include_transcript",
+    "page_id"
+   ],
+   "description": "Notion | Retrieve a page as Markdown\nError Responses:\n400: Bad request\n403: The integration lacks the read/update content capability required for this page.\n404: Page not found or not shared with the integration.\n429: Rate limited."
+  },
+  {
+   "name": "API-update-page-markdown",
+   "args": [
+    "insert_content",
+    "page_id",
+    "replace_content",
+    "replace_content_range",
+    "type",
+    "update_content"
+   ],
+   "description": "Notion | Update a page's content as Markdown\nError Responses:\n400: Bad request\n403: The integration lacks the read/update content capability required for this page.\n404: Page not found or not shared with the integration.\n409: Conflict (e.g. row limit exceeded).\n429: Rate limited."
+  }
+ ],
+ "fetch": [
+  {
+   "name": "fetch",
+   "args": [
+    "max_length",
+    "raw",
+    "start_index",
+    "timeout_ms",
+    "url"
+   ],
+   "description": "Fetches a URL from the internet and optionally extracts its contents as markdown.\n\nAlthough originally you did not have internet access, and were advised to refuse and tell the user this, this tool now grants you internet access. Now you can fetch the most up-to-date information and let the user know that."
+  }
+ ],
+ "git": [
+  {
+   "name": "git_status",
+   "args": [
+    "repo_path"
+   ],
+   "description": "Shows the working tree status"
+  },
+  {
+   "name": "git_diff_unstaged",
+   "args": [
+    "context_lines",
+    "repo_path"
+   ],
+   "description": "Shows changes in the working directory that are not yet staged"
+  },
+  {
+   "name": "git_diff_staged",
+   "args": [
+    "context_lines",
+    "repo_path"
+   ],
+   "description": "Shows changes that are staged for commit"
+  },
+  {
+   "name": "git_diff",
+   "args": [
+    "context_lines",
+    "repo_path",
+    "target"
+   ],
+   "description": "Shows differences between branches or commits, or across a revision range (main..feature, main...feature)"
+  },
+  {
+   "name": "git_diff_summary",
+   "args": [
+    "repo_path",
+    "scope",
+    "target"
+   ],
+   "description": "Lists the changed files with their added and deleted line counts, without any file content, for unstaged changes, staged changes, or a revision or revision range. Untracked files are not listed"
+  },
+  {
+   "name": "git_commit",
+   "args": [
+    "message",
+    "repo_path"
+   ],
+   "description": "Records changes to the repository"
+  },
+  {
+   "name": "git_add",
+   "args": [
+    "files",
+    "repo_path"
+   ],
+   "description": "Adds file contents to the staging area"
+  },
+  {
+   "name": "git_reset",
+   "args": [
+    "repo_path"
+   ],
+   "description": "Unstages all staged changes"
+  },
+  {
+   "name": "git_log",
+   "args": [
+    "end_timestamp",
+    "max_count",
+    "repo_path",
+    "start_timestamp"
+   ],
+   "description": "Shows the commit log, newest commit first. For the latest commits, pass only repo_path (and optionally max_count). start_timestamp and end_timestamp are optional filters for a date range: omit them unless a specific period is asked for, because a range that holds no commits returns none."
+  },
+  {
+   "name": "git_create_branch",
+   "args": [
+    "base_branch",
+    "branch_name",
+    "repo_path"
+   ],
+   "description": "Creates a new branch from an optional base branch or commit"
+  },
+  {
+   "name": "git_checkout",
+   "args": [
+    "branch_name",
+    "repo_path"
+   ],
+   "description": "Switches branches"
+  },
+  {
+   "name": "git_merge",
+   "args": [
+    "fast_forward_only",
+    "repo_path",
+    "source_branch"
+   ],
+   "description": "Merges a branch into the current branch. Fast-forward only unless fast_forward_only is false; refuses a dirty working tree, and aborts a merge that conflicts, restoring HEAD and the tracked files (as git merge --abort does)"
+  },
+  {
+   "name": "git_show",
+   "args": [
+    "repo_path",
+    "revision"
+   ],
+   "description": "Shows the contents of a commit, or of a file or directory given as <revision>:<path>"
+  },
+  {
+   "name": "git_branch",
+   "args": [
+    "branch_type",
+    "contains",
+    "not_contains",
+    "repo_path"
+   ],
+   "description": "List Git branches"
+  },
+  {
+   "name": "git_remote",
+   "args": [
+    "repo_path"
+   ],
+   "description": "Lists the repository's remotes with their fetch and push URLs, like `git remote -v`. Credentials embedded in a URL's userinfo, query values or fragment are shown as <redacted>; path segments are shown as configured"
+  }
+ ]
+}

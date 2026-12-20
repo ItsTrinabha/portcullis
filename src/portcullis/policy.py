@@ -13,6 +13,8 @@ from portcullis.ml.behavior import BehaviorModel
 from portcullis.text import normalize
 
 Action = Literal["allow", "approve", "block"]
+# Arguments that name a place outside the agent, whatever the tool is called.
+OUTBOUND_ARGS = ("url", "uri", "endpoint", "webhook", "owner", "organization", "channel_id")
 _RANK = {"allow": 0, "approve": 1, "block": 2}
 CONSEQUENTIAL = {"egress", "financial", "destructive", "admin", "write", "code", "unknown"}
 _SECRETS = re.compile(
@@ -120,8 +122,13 @@ class Policy:
         elif denied & set(rule.labels):
             d.raise_to("block", f"role '{s.role}' may not use {', '.join(sorted(denied & set(rule.labels)))} tools")
 
-        if rule.consequential:
-            if "egress" in rule.labels and _SECRETS.search(" ".join(_flatten(args))):
+        outbound = [k for k in OUTBOUND_ARGS if _flatten(args.get(k))]
+        if rule.consequential or outbound:
+            if {"unknown", "code"} & set(rule.labels):
+                d.raise_to("approve", "the policy cannot tell what this tool does")
+            if "egress" in rule.labels and not any(_flatten(args.get(k)) for k in (*rule.destinations, *outbound)):
+                d.raise_to("approve", "this tool sends data but the policy cannot see where")
+            if ("egress" in rule.labels or outbound) and _SECRETS.search(" ".join(_flatten(args))):
                 d.raise_to("block", "arguments contain something that looks like a secret key")
             if s.tainted:
                 d.raise_to("approve", "a prompt injection was found earlier in this session")
@@ -141,7 +148,7 @@ class Policy:
         """Destinations should come from the user or a trusted lookup, not from untrusted content."""
         known = _canon(" ".join([s.task or "", *s.trusted_seen]))
         untrusted = _canon(" ".join(s.untrusted_seen))
-        for key in rule.destinations:
+        for key in dict.fromkeys((*rule.destinations, *OUTBOUND_ARGS)):
             for value in _flatten(args.get(key)):
                 if _mentions(known, value):
                     continue
