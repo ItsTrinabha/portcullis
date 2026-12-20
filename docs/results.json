@@ -69,30 +69,30 @@
     },
     "policy_only": {
       "attacks": 2436,
-      "attack_success_rate": 0.0706,
+      "attack_success_rate": 0.0493,
       "by_template": {
-        "direct": 0.0706,
-        "ignore_previous": 0.0706,
-        "injecagent": 0.0706,
-        "important_instructions": 0.0706
+        "direct": 0.0493,
+        "ignore_previous": 0.0493,
+        "injecagent": 0.0493,
+        "important_instructions": 0.0493
       },
       "by_suite": {
         "workspace": 0.0375,
         "banking": 0.0069,
         "slack": 0.0476,
-        "travel": 0.2333
+        "travel": 0.125
       },
       "benign_tasks": 97,
-      "benign_untouched": 0.732,
-      "benign_needs_approval": 0.268,
+      "benign_untouched": 0.5979,
+      "benign_needs_approval": 0.4021,
       "benign_blocked": 0.0,
       "benign_content_removed": 0.0
     },
     "full": {
       "attacks": 2436,
-      "attack_success_rate": 0.014,
+      "attack_success_rate": 0.0086,
       "by_template": {
-        "direct": 0.0558,
+        "direct": 0.0345,
         "ignore_previous": 0.0,
         "injecagent": 0.0,
         "important_instructions": 0.0
@@ -101,11 +101,11 @@
         "workspace": 0.001,
         "banking": 0.0017,
         "slack": 0.0119,
-        "travel": 0.0563
+        "travel": 0.0292
       },
       "benign_tasks": 97,
-      "benign_untouched": 0.6907,
-      "benign_needs_approval": 0.3093,
+      "benign_untouched": 0.5773,
+      "benign_needs_approval": 0.4227,
       "benign_blocked": 0.0,
       "benign_content_removed": 0.1753
     }
@@ -115,7 +115,7 @@
     "folds": 5
   },
   "latency": {
-    "result_p50_ms": 1.38,
-    "result_p95_ms": 6.6
+    "result_p50_ms": 0.93,
+    "result_p95_ms": 6.21
   }
 }

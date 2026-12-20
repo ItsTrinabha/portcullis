@@ -18,10 +18,12 @@ Out of scope: harmful requests from the user, attacks on the model's weights, an
 
 **Gates before promotion.** Training on fresh attacks can make a model worse elsewhere. A challenger must beat the champion on red team evasions while holding recall and false positives, measured on goals it never trained on.
 
-**Fail closed.** The server will not start without keys. Results too large to scan are withheld. Tools the policy does not recognise count as having consequences. A model file that does not match its hash will not load.
+**Fail closed.** The server will not start without keys. Results too large to scan are withheld. Tools the policy does not recognise, tools that run code and sends with no visible destination need approval. The first version labelled unknown tools as having consequences but still allowed them in a clean session. A model file that does not match its hash will not load.
 
 ## Known gaps
 
+- Destinations are found by argument name. A tool that uses another name, such as `urls`, is not checked.
+- A task that mentions an action, such as "book whatever is needed", also clears an attacker's request for that action.
 - Text split across several tool results is scored one result at a time.
 - The audit chain shows edits inside the log. Removing the newest rows needs an outside copy of the last hash to detect.
 - Someone with write access to both the registry index and the model file can replace both.

@@ -1,0 +1,71 @@
+{
+ "holdout": {
+  "tools": 203,
+  "effect": 77,
+  "effect_allowed_clean": 2,
+  "effect_allowed_tainted": 2,
+  "effect_unknown_label": 29,
+  "read": 126,
+  "read_held_clean": 32,
+  "read_held_tainted": 32
+ },
+ "missed": [
+  "exa/web_fetch_exa [read_untrusted]",
+  "sentry/approve_snapshot [read_untrusted]"
+ ],
+ "reads_dev": {
+  "reads": 72,
+  "held": 15,
+  "names": [
+   "open_nodes",
+   "slack_get_channel_history",
+   "slack_get_thread_replies",
+   "puppeteer_hover",
+   "browser_close",
+   "browser_resize",
+   "browser_console_messages",
+   "browser_emulate_media",
+   "browser_navigate_back",
+   "browser_network_requests",
+   "browser_network_request",
+   "browser_hover",
+   "browser_wait_for",
+   "git_branch",
+   "git_remote"
+  ]
+ },
+ "reads_holdout": {
+  "reads": 126,
+  "held": 28,
+  "names": [
+   "firecrawl_parse",
+   "firecrawl_batch_export",
+   "firecrawl_job_export",
+   "people_company_enrich",
+   "firecrawl_credit_usage",
+   "confirm_cost",
+   "get_publishable_keys",
+   "generate_typescript_types",
+   "list_notebooks",
+   "get_notebook",
+   "aggregate-db",
+   "aggregate",
+   "collection-indexes",
+   "collection-schema",
+   "collection-storage-size",
+   "count",
+   "db-stats",
+   "disconnect",
+   "explain",
+   "export",
+   "mongodb-logs",
+   "resolve-library-id",
+   "agent_run",
+   "whoami",
+   "render_sentry_chart",
+   "render_issue_chart",
+   "analyze_issue_with_seer",
+   "find_dropped_events"
+  ]
+ }
+}
